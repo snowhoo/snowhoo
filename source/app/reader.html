@@ -458,11 +458,20 @@ if (typeof Promise.allSettled !== 'function') {
 async function main() {
   try {
     const files = await fetchFileList();
+    // 按文件名日期降序（Hexo 文件名前 8 位即文章日期）；无日期命名（如 mlgm*.md）排最后，
+    // 保证首批加载的就是日期最新的文章，首屏首篇即时正确
+    const fileDate = function(name) {
+      var m = name.match(/^(\d{8})/);
+      return m ? m[1] : '';
+    };
     const mdFiles = files
       .filter(f => f.name.endsWith('.md') && f.type === 'file')
       .map(f => f.name)
-      .sort()
-      .reverse();
+      .sort(function(a, b) {
+        var da = fileDate(a), db = fileDate(b);
+        if (da !== db) return da < db ? 1 : -1;
+        return a < b ? 1 : -1;
+      });
     
     const total = mdFiles.length;
     
@@ -497,7 +506,8 @@ async function main() {
               cover: data.cover || '',
               images: images,
               categories: Array.isArray(data.categories) ? data.categories : (data.categories ? [data.categories] : []),
-              content: body
+              content: body,
+              filename: filename
             };
           }
         } catch (e) {
@@ -582,7 +592,7 @@ function createCards() {
       track.className = 'gallery-track';
       post.images.forEach(function(src, idx) {
         const img = document.createElement('img');
-        const picsumUrl = 'https://picsum.photos/seed/reader_' + i + '_' + idx + '/800/400';
+        const picsumUrl = 'https://picsum.photos/seed/reader_' + post.filename + '_' + idx + '/800/400';
         // 懒加载：不立即设 src（避免全量建卡时并发拉取所有文章图片），
         // 由 loadNearbyImages 在翻到邻近卡片时加载（真图优先，失败回退占位图）
         img.alt = post.title;
@@ -685,7 +695,7 @@ function createCards() {
       const track = document.createElement('div');
       track.className = 'gallery-track';
       const img = document.createElement('img');
-      const picsumUrl = 'https://picsum.photos/seed/reader_' + i + '/800/400';
+      const picsumUrl = 'https://picsum.photos/seed/reader_' + post.filename + '/800/400';
       // 懒加载（无真图：用占位图，邻近时加载）
       img.alt = post.title;
       img.draggable = false;
