@@ -356,7 +356,7 @@ share:
 comments:
   use: Waline
   text: true
-  lazyload: false
+  lazyload: true
   count: false
   card_post_count: false
 
@@ -365,7 +365,7 @@ comments:
 waline:
   serverURL: https://waline.snowhoo.net
   bg: false
-  pageview: true
+  pageview: false
   # avatar 和 lang 必须放在 option 里才能传给 Waline 前端
   option:
     lang: zh-CN
