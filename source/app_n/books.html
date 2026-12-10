@@ -498,7 +498,7 @@ const esc = (s) => (s || '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>
 const fmtTime = (t) => t ? t.replace('T', ' ').replace('Z', '').slice(0, 16) : '';
 
 async function getJSON(u) {
-  const r = await fetch(u, { cache: 'no-cache' });
+  const r = await fetch(u);
   if (!r.ok) throw new Error('HTTP ' + r.status);
   return r.json();
 }
@@ -1446,7 +1446,7 @@ init();
 (function(){
   function loadTTS(cb){
     var s = document.createElement('script');
-    s.src = 'tts.js?ts=' + Date.now();
+    s.src = 'tts.js?v=20261210';
     s.onload = function(){ cb && cb(); };
     s.onerror = function(){ console.warn('[TTS] tts.js 加载失败，朗读条不可用'); };
     document.head.appendChild(s);

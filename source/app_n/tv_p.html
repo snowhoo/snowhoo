@@ -7,7 +7,6 @@ layout: false
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
     <title>播霸|在线影视</title>
-    <script src="https://cdn.jsdelivr.net/npm/hls.js@1.6"></script>
     <style>
         /* 原有样式保持不变 ... */
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -1230,7 +1229,23 @@ layout: false
         });
     }
     
-    function playEpInPlayer(url, title, idx, seekTo = 0){
+    // hls.js 按需加载：仅播放 m3u8 时注入本地文件，避免首屏阻塞
+    var hlsLoadPromise = null;
+    function ensureHls(){
+        if (window.Hls) return Promise.resolve(true);
+        if (hlsLoadPromise) return hlsLoadPromise;
+        hlsLoadPromise = new Promise(function(resolve){
+            var s = document.createElement('script');
+            s.src = 'lib/hls.min.js';
+            s.onload = function(){ resolve(!!window.Hls); };
+            s.onerror = function(){ hlsLoadPromise = null; resolve(false); };
+            document.head.appendChild(s);
+        });
+        return hlsLoadPromise;
+    }
+
+    async function playEpInPlayer(url, title, idx, seekTo = 0){
+        if(url.includes('.m3u8')) await ensureHls();
         if(currentHls) currentHls.destroy();
         detailPlayer.pause(); detailPlayer.removeAttribute('src');
         // 隐藏播放器占位（开始播放）

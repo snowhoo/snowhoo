@@ -1171,7 +1171,7 @@ main();
 (function(){
   function loadTTS(cb){
     var s = document.createElement('script');
-    s.src = 'tts.js?ts=' + Date.now();
+    s.src = 'tts.js?v=20261210';
     s.onload = function(){ cb && cb(); };
     s.onerror = function(){ /* 加载失败静默：控制条为空自动隐藏 */ };
     document.head.appendChild(s);
