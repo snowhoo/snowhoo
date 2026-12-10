@@ -498,9 +498,18 @@ const esc = (s) => (s || '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>
 const fmtTime = (t) => t ? t.replace('T', ' ').replace('Z', '').slice(0, 16) : '';
 
 async function getJSON(u) {
-  const r = await fetch(u);
-  if (!r.ok) throw new Error('HTTP ' + r.status);
-  return r.json();
+  let lastErr;
+  for (let i = 0; i < 3; i++) {
+    try {
+      const r = await fetch(u);
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return await r.json();
+    } catch (e) {
+      lastErr = e;
+      if (i < 2) await new Promise(res => setTimeout(res, 400 * (i + 1)));
+    }
+  }
+  throw lastErr;
 }
 
 async function init() {
@@ -612,10 +621,11 @@ async function ensureCategory(file) {
 }
 
 async function getActiveBooks() {
-  // 选中具体分类 -> 只加载该分类文件；全部分类 -> 并行加载所有分类并合并
+  // 选中具体分类 -> 只加载该分类文件；全部分类 -> 串行加载所有分类并合并
   if (!currentCatFile) {
     const files = (META.categories || []).map(c => c.file);
-    const arrs = await Promise.all(files.map(ensureCategory));
+    const arrs = [];
+    for (const f of files) arrs.push(await ensureCategory(f));  // 串行：r2.dev 并发大文件易被重置
     return arrs.flat();
   }
   return await ensureCategory(currentCatFile);
@@ -1319,7 +1329,7 @@ async function route() {
 
 async function resolveBook(id) {
   const files = (META.categories || []).map(c => c.file);
-  await Promise.all(files.map(ensureCategory));
+  for (const f of files) await ensureCategory(f);  // 串行：避免并发触发 r2.dev 重置
   if (bookById[id]) openBook(bookById[id]);
   else { showView('shelf'); alert('未找到该书：' + id); }
 }
