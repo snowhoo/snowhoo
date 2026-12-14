@@ -1,0 +1,148 @@
+============================================================
+  TVBox 爬虫编排 v2.0
+  开始时间: 2026-12-14 19:00:02.169
+  日志文件: E:\snowhoo\hexo\hexo-bot\video-bot\202612141900021.log
+============================================================
+──────────────────────────────────────────────────
+[CRAWL] 开始爬取...
+[CMD] python "E:\snowhoo\hexo\hexo-bot\video-bot\tvbox-crawler-optimized.py"   (cwd=E:\snowhoo\hexo\hexo-bot\video-bot)
+============================================================
+  TVBox 播放地址完整爬取 v3.0
+  时间: 2026-12-14 19:00:02
+  模式: 全量
+============================================================
+[SRC] 从 config.json 读取 3 个数据源
+  [1/3] https://bfzyapi.com/api.php/provide/vod/
+    → ❌ 获取失败（网络超时或非200）
+  [2/3] https://360zy.com/api.php/provide/vod
+    → 直接视频源（三六┃采九）
+  [3/3] [直播┃电视] → ✅ 直播源 (M3U)
+  ── 汇总: 3个数据源 → 2成功/1失败 → 2个站点（1API + 1直接源）
+
+[SITE] 发现 2 个 API 站点
+  [CRAWL] 三六┃采九... 
+  [CRAWL] 直播┃电视... 
+  [直播] 直播┃电视: 正在抓取 M3U...
+  [分页] 三六┃采九: 固定 250 页, 每页 16 个视频
+  [直播] 直播┃电视: 解析到 326 个频道
+  [直播] 直播┃电视: 326个频道, 7页
+✅ 326个视频, 326/326个可播放, 7页
+    [三六┃采九] 页 10/250: 已写 10 页, 累计 160 个视频
+    [三六┃采九] 页 20/250: 已写 20 页, 累计 320 个视频
+    [三六┃采九] 页 30/250: 已写 30 页, 累计 480 个视频
+    [三六┃采九] 页 40/250: 已写 40 页, 累计 640 个视频
+    [三六┃采九] 页 50/250: 已写 50 页, 累计 800 个视频
+    [三六┃采九] 页 60/250: 已写 60 页, 累计 960 个视频
+    [三六┃采九] 页 70/250: 已写 70 页, 累计 1120 个视频
+    [三六┃采九] 页 80/250: 已写 80 页, 累计 1280 个视频
+    [三六┃采九] 页 90/250: 已写 90 页, 累计 1440 个视频
+    [三六┃采九] 页 100/250: 已写 100 页, 累计 1600 个视频
+    [三六┃采九] 页 110/250: 已写 110 页, 累计 1760 个视频
+    [三六┃采九] 页 120/250: 已写 120 页, 累计 1920 个视频
+    [三六┃采九] 页 130/250: 已写 130 页, 累计 2080 个视频
+    [三六┃采九] 页 140/250: 已写 140 页, 累计 2240 个视频
+    [三六┃采九] 页 150/250: 已写 150 页, 累计 2400 个视频
+    [三六┃采九] 页 160/250: 已写 160 页, 累计 2560 个视频
+    [三六┃采九] 页 170/250: 已写 170 页, 累计 2720 个视频
+    [三六┃采九] 页 180/250: 已写 180 页, 累计 2880 个视频
+    [三六┃采九] 页 190/250: 已写 190 页, 累计 3040 个视频
+    [三六┃采九] 页 193: 无数据，重试 1/3
+    [三六┃采九] 页 193: 无数据，重试 2/3
+    [三六┃采九] 页 193: 无数据，重试 3/3
+    [三六┃采九] 页 193: 重试3次仍无数据，停止检索
+    [三六┃采九] 页 194: 无数据，重试 1/3
+    [三六┃采九] 页 194: 无数据，重试 2/3
+    [三六┃采九] 页 194: 无数据，重试 3/3
+    [三六┃采九] 页 194: 重试3次仍无数据，停止检索
+    [三六┃采九] 页 195: 无数据，重试 1/3
+    [三六┃采九] 页 195: 无数据，重试 2/3
+    [三六┃采九] 页 195: 无数据，重试 3/3
+    [三六┃采九] 页 195: 重试3次仍无数据，停止检索
+    [三六┃采九] 连续 3 页无数据，停止检索
+✅ 3062个视频, 30149/30151个可播放, 192页
+  站点: 2/2 成功
+  视频: 3388 个
+  地址: 30477 条 (30475 可播放)
+  [DIR] data/ — 2 个站点, 分页文件
+  [SRC] report/crawl-report.json
+============================================================
+[CRAWL] ✅ 爬虫完成
+──────────────────────────────────────────────────
+[GIT] 开始 Git Push 流程...
+[CMD] git config user.name "snowhoo"  (cwd=E:\snowhoo\hexo)
+[CMD] git config user.email "snowhoo@example.com"  (cwd=E:\snowhoo\hexo)
+[CMD] git diff --quiet -- "source/js/sevencolor/3/data"  (cwd=E:\snowhoo\hexo)
+[GIT] 检测到数据变化，准备提交...
+[CMD] git add "source/js/sevencolor/3/data"  (cwd=E:\snowhoo\hexo)
+[CMD] git commit -m "chore: auto-update TVBox video data"  (cwd=E:\snowhoo\hexo)
+[source 14041e9f8] chore: auto-update TVBox video data
+ 259 files changed, 201 insertions(+), 259 deletions(-)
+ delete mode 100644 "source/js/sevencolor/3/data/\344\270\211\345\205\255_\351\207\207\344\271\235-193.js"
+ delete mode 100644 "source/js/sevencolor/3/data/\344\270\211\345\205\255_\351\207\207\344\271\235-194.js"
+ delete mode 100644 "source/js/sevencolor/3/data/\344\270\211\345\205\255_\351\207\207\344\271\235-195.js"
+ delete mode 100644 "source/js/sevencolor/3/data/\344\270\211\345\205\255_\351\207\207\344\271\235-196.js"
+ delete mode 100644 "source/js/sevencolor/3/data/\344\270\211\345\205\255_\351\207\207\344\271\235-197.js"
+ delete mode 100644 "source/js/sevencolor/3/data/\344\270\211\345\205\255_\351\207\207\344\271\235-198.js"
+ delete mode 100644 "source/js/sevencolor/3/data/\344\270\211\345\205\255_\351\207\207\344\271\235-199.js"
+ delete mode 100644 "source/js/sevencolor/3/data/\344\270\211\345\205\255_\351\207\207\344\271\235-200.js"
+ delete mode 100644 "source/js/sevencolor/3/data/\344\270\211\345\205\255_\351\207\207\344\271\235-201.js"
+ delete mode 100644 "source/js/sevencolor/3/data/\344\270\211\345\205\255_\351\207\207\344\271\235-202.js"
+ delete mode 100644 "source/js/sevencolor/3/data/\344\270\211\345\205\255_\351\207\207\344\271\235-203.js"
+ delete mode 100644 "source/js/sevencolor/3/data/\344\270\211\345\205\255_\351\207\207\344\271\235-204.js"
+ delete mode 100644 "source/js/sevencolor/3/data/\344\270\211\345\205\255_\351\207\207\344\271\235-205.js"
+ delete mode 100644 "source/js/sevencolor/3/data/\344\270\211\345\205\255_\351\207\207\344\271\235-206.js"
+ delete mode 100644 "source/js/sevencolor/3/data/\344\270\211\345\205\255_\351\207\207\344\271\235-207.js"
+ delete mode 100644 "source/js/sevencolor/3/data/\344\270\211\345\205\255_\351\207\207\344\271\235-208.js"
+ delete mode 100644 "source/js/sevencolor/3/data/\344\270\211\345\205\255_\351\207\207\344\271\235-209.js"
+ delete mode 100644 "source/js/sevencolor/3/data/\344\270\211\345\205\255_\351\207\207\344\271\235-210.js"
+ delete mode 100644 "source/js/sevencolor/3/data/\344\270\211\345\205\255_\351\207\207\344\271\235-211.js"
+ delete mode 100644 "source/js/sevencolor/3/data/\344\270\211\345\205\255_\351\207\207\344\271\235-212.js"
+ delete mode 100644 "source/js/sevencolor/3/data/\344\270\211\345\205\255_\351\207\207\344\271\235-213.js"
+ delete mode 100644 "source/js/sevencolor/3/data/\344\270\211\345\205\255_\351\207\207\344\271\235-214.js"
+ delete mode 100644 "source/js/sevencolor/3/data/\344\270\211\345\205\255_\351\207\207\344\271\235-215.js"
+ delete mode 100644 "source/js/sevencolor/3/data/\344\270\211\345\205\255_\351\207\207\344\271\235-216.js"
+ delete mode 100644 "source/js/sevencolor/3/data/\344\270\211\345\205\255_\351\207\207\344\271\235-217.js"
+ delete mode 100644 "source/js/sevencolor/3/data/\344\270\211\345\205\255_\351\207\207\344\271\235-218.js"
+ delete mode 100644 "source/js/sevencolor/3/data/\344\270\211\345\205\255_\351\207\207\344\271\235-219.js"
+ delete mode 100644 "source/js/sevencolor/3/data/\344\270\211\345\205\255_\351\207\207\344\271\235-220.js"
+ delete mode 100644 "source/js/sevencolor/3/data/\344\270\211\345\205\255_\351\207\207\344\271\235-221.js"
+ delete mode 100644 "source/js/sevencolor/3/data/\344\270\211\345\205\255_\351\207\207\344\271\235-222.js"
+ delete mode 100644 "source/js/sevencolor/3/data/\344\270\211\345\205\255_\351\207\207\344\271\235-223.js"
+ delete mode 100644 "source/js/sevencolor/3/data/\344\270\211\345\205\255_\351\207\207\344\271\235-224.js"
+ delete mode 100644 "source/js/sevencolor/3/data/\344\270\211\345\205\255_\351\207\207\344\271\235-225.js"
+ delete mode 100644 "source/js/sevencolor/3/data/\344\270\211\345\205\255_\351\207\207\344\271\235-226.js"
+ delete mode 100644 "source/js/sevencolor/3/data/\344\270\211\345\205\255_\351\207\207\344\271\235-227.js"
+ delete mode 100644 "source/js/sevencolor/3/data/\344\270\211\345\205\255_\351\207\207\344\271\235-228.js"
+ delete mode 100644 "source/js/sevencolor/3/data/\344\270\211\345\205\255_\351\207\207\344\271\235-229.js"
+ delete mode 100644 "source/js/sevencolor/3/data/\344\270\211\345\205\255_\351\207\207\344\271\235-230.js"
+ delete mode 100644 "source/js/sevencolor/3/data/\344\270\211\345\205\255_\351\207\207\344\271\235-231.js"
+ delete mode 100644 "source/js/sevencolor/3/data/\344\270\211\345\205\255_\351\207\207\344\271\235-232.js"
+ delete mode 100644 "source/js/sevencolor/3/data/\344\270\211\345\205\255_\351\207\207\344\271\235-233.js"
+ delete mode 100644 "source/js/sevencolor/3/data/\344\270\211\345\205\255_\351\207\207\344\271\235-234.js"
+ delete mode 100644 "source/js/sevencolor/3/data/\344\270\211\345\205\255_\351\207\207\344\271\235-235.js"
+ delete mode 100644 "source/js/sevencolor/3/data/\344\270\211\345\205\255_\351\207\207\344\271\235-236.js"
+ delete mode 100644 "source/js/sevencolor/3/data/\344\270\211\345\205\255_\351\207\207\344\271\235-237.js"
+ delete mode 100644 "source/js/sevencolor/3/data/\344\270\211\345\205\255_\351\207\207\344\271\235-238.js"
+ delete mode 100644 "source/js/sevencolor/3/data/\344\270\211\345\205\255_\351\207\207\344\271\235-239.js"
+ delete mode 100644 "source/js/sevencolor/3/data/\344\270\211\345\205\255_\351\207\207\344\271\235-240.js"
+ delete mode 100644 "source/js/sevencolor/3/data/\344\270\211\345\205\255_\351\207\207\344\271\235-241.js"
+ delete mode 100644 "source/js/sevencolor/3/data/\344\270\211\345\205\255_\351\207\207\344\271\235-242.js"
+ delete mode 100644 "source/js/sevencolor/3/data/\344\270\211\345\205\255_\351\207\207\344\271\235-243.js"
+ delete mode 100644 "source/js/sevencolor/3/data/\344\270\211\345\205\255_\351\207\207\344\271\235-244.js"
+ delete mode 100644 "source/js/sevencolor/3/data/\344\270\211\345\205\255_\351\207\207\344\271\235-245.js"
+ delete mode 100644 "source/js/sevencolor/3/data/\344\270\211\345\205\255_\351\207\207\344\271\235-246.js"
+ delete mode 100644 "source/js/sevencolor/3/data/\344\270\211\345\205\255_\351\207\207\344\271\235-247.js"
+ delete mode 100644 "source/js/sevencolor/3/data/\344\270\211\345\205\255_\351\207\207\344\271\235-248.js"
+ delete mode 100644 "source/js/sevencolor/3/data/\344\270\211\345\205\255_\351\207\207\344\271\235-249.js"
+ delete mode 100644 "source/js/sevencolor/3/data/\344\270\211\345\205\255_\351\207\207\344\271\235-250.js"
+[GIT] Push 到 origin/source（最多重试 3 次）...
+[GIT] Push 尝试 1/3...
+[GIT STDERR] To github.com:snowhoo/snowhoo.git
+   6b4a1ed98..14041e9f8  source -> source
+[GIT] ✅ Push 成功！
+============================================================
+  结束时间: 2026-12-14 19:41:23.207
+  总耗时: 0:41:21
+  结果: ✅ 成功
+  日志: E:\snowhoo\hexo\hexo-bot\video-bot\202612141900021.log
+============================================================
